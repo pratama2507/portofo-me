@@ -1,0 +1,1607 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Portofolio — GWEEEHH</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@300;400;500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    /* ════════════════════════════════════════
+       ROOT & RESET
+    ════════════════════════════════════════ */
+    :root {
+      --bg-deep:    #020810;
+      --bg-dark:    #060e1c;
+      --bg-card:    rgba(10, 25, 50, 0.6);
+      --bg-card2:   rgba(5, 15, 35, 0.8);
+      --blue-glow:  #0ea5e9;
+      --blue-mid:   #1d6fa4;
+      --blue-dim:   #0c3660;
+      --accent:     #38bdf8;
+      --accent2:    #818cf8;
+      --white:      #f0f6ff;
+      --grey:       #8ba3c7;
+      --grey-dim:   #3d5478;
+      --border:     rgba(56, 189, 248, 0.15);
+      --border-hi:  rgba(56, 189, 248, 0.45);
+      --font-display: 'Syne', sans-serif;
+      --font-mono:    'JetBrains Mono', monospace;
+      --font-body:    'Outfit', sans-serif;
+    }
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--bg-deep);
+      color: var(--white);
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    /* ════════════════════════════════════════
+       CUSTOM CURSOR
+    ════════════════════════════════════════ */
+    .cursor-dot {
+      width: 8px; height: 8px;
+      background: var(--accent);
+      border-radius: 50%;
+      position: fixed; top: 0; left: 0;
+      pointer-events: none; z-index: 9999;
+      transform: translate(-50%, -50%);
+      transition: transform .1s;
+    }
+    .cursor-ring {
+      width: 36px; height: 36px;
+      border: 1.5px solid var(--accent);
+      border-radius: 50%;
+      position: fixed; top: 0; left: 0;
+      pointer-events: none; z-index: 9998;
+      transform: translate(-50%, -50%);
+      transition: top .12s ease, left .12s ease, width .2s, height .2s, opacity .2s;
+      opacity: .6;
+    }
+
+    /* ════════════════════════════════════════
+       GRID BACKGROUND
+    ════════════════════════════════════════ */
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background-image:
+        linear-gradient(rgba(212, 218, 220, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(14, 165, 233, .04) 1px, transparent 1px);
+      background-size: 48px 48px;
+      pointer-events: none; z-index: 0;
+    }
+
+    /* noise texture */
+    body::after {
+      content: '';
+      position: fixed; inset: 0;
+      background: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.03'/%3E%3C/svg%3E");
+      pointer-events: none; z-index: 0; opacity: .4;
+    }
+
+    /* ════════════════════════════════════════
+       NAVBAR
+    ════════════════════════════════════════ */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 20px 6vw;
+      background: rgba(2, 8, 16, .75);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      font-family: var(--font-mono);
+      font-size: .85rem;
+      color: var(--accent);
+      letter-spacing: 2px;
+    }
+    .nav-logo span { color: var(--white); }
+    .nav-links {
+      display: flex; gap: 32px; list-style: none;
+    }
+    .nav-links a {
+      font-family: var(--font-body);
+      font-size: .82rem;
+      font-weight: 500;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--grey);
+      text-decoration: none;
+      transition: color .2s;
+      position: relative;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute; bottom: -4px; left: 0; right: 0;
+      height: 1px; background: var(--accent);
+      transform: scaleX(0); transform-origin: left;
+      transition: transform .25s;
+    }
+    .nav-links a:hover { color: var(--accent); }
+    .nav-links a:hover::after { transform: scaleX(1); }
+
+    /* hamburger mobile */
+    .hamburger {
+      display: none; flex-direction: column; gap: 5px;
+      cursor: pointer; border: none; background: none; padding: 4px;
+    }
+    .hamburger span {
+      display: block; width: 24px; height: 2px;
+      background: var(--accent); border-radius: 2px;
+      transition: all .3s;
+    }
+
+    /* ════════════════════════════════════════
+       HERO SECTION
+    ════════════════════════════════════════ */
+    #hero {
+      min-height: 100vh;
+      display: flex; align-items: center;
+      padding: 120px 6vw 80px;
+      position: relative; overflow: hidden;
+    }
+
+    /* Orb glow backgrounds */
+    .orb {
+      position: absolute; border-radius: 50%;
+      filter: blur(80px); pointer-events: none;
+    }
+    .orb-1 {
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(14,165,233,.18) 0%, transparent 70%);
+      top: -100px; right: -100px;
+    }
+    .orb-2 {
+      width: 350px; height: 350px;
+      background: radial-gradient(circle, rgba(129,140,248,.12) 0%, transparent 70%);
+      bottom: 0; left: -80px;
+    }
+
+    .hero-inner {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 60px; align-items: center;
+      width: 100%; max-width: 1200px; margin: 0 auto;
+      position: relative; z-index: 1;
+    }
+
+    .hero-tag {
+      font-family: var(--font-mono);
+      font-size: .75rem;
+      color: var(--accent);
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      display: flex; align-items: center; gap: 10px;
+      margin-bottom: 20px;
+      opacity: 0; animation: fadeUp .6s ease .1s forwards;
+    }
+    .hero-tag::before {
+      content: '';
+      display: block; width: 32px; height: 1px;
+      background: var(--accent);
+    }
+
+    .hero-name {
+      font-family: var(--font-display);
+      font-size: clamp(2.8rem, 6vw, 5.5rem);
+      font-weight: 800;
+      line-height: 1.05;
+      margin-bottom: 16px;
+      opacity: 0; animation: fadeUp .6s ease .2s forwards;
+    }
+    .hero-name .highlight {
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-role {
+      font-family: var(--font-mono);
+      font-size: clamp(.85rem, 2vw, 1.05rem);
+      color: var(--grey);
+      margin-bottom: 28px;
+      opacity: 0; animation: fadeUp .6s ease .3s forwards;
+    }
+    .hero-role .typing {
+      color: var(--accent2);
+      border-right: 2px solid var(--accent2);
+      animation: blink .7s step-end infinite;
+    }
+
+    .hero-desc {
+      font-size: clamp(.9rem, 1.8vw, 1rem);
+      color: var(--grey);
+      line-height: 1.9;
+      max-width: 520px;
+      margin-bottom: 40px;
+      opacity: 0; animation: fadeUp .6s ease .4s forwards;
+    }
+
+    .hero-btns {
+      display: flex; gap: 16px; flex-wrap: wrap;
+      opacity: 0; animation: fadeUp .6s ease .5s forwards;
+    }
+    .btn-primary {
+      font-family: var(--font-body);
+      font-weight: 600; font-size: .88rem;
+      letter-spacing: .5px;
+      padding: 14px 32px; border-radius: 6px;
+      background: var(--accent);
+      color: var(--bg-deep);
+      border: none; cursor: none;
+      text-decoration: none;
+      transition: transform .2s, box-shadow .2s;
+      box-shadow: 0 0 24px rgba(14,165,233,.35);
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 32px rgba(14,165,233,.55);
+    }
+    .btn-outline {
+      font-family: var(--font-body);
+      font-weight: 500; font-size: .88rem;
+      padding: 13px 32px; border-radius: 6px;
+      background: transparent;
+      color: var(--accent);
+      border: 1px solid var(--border-hi);
+      cursor: none; text-decoration: none;
+      transition: background .2s, border-color .2s;
+    }
+    .btn-outline:hover {
+      background: rgba(14,165,233,.08);
+      border-color: var(--accent);
+    }
+
+    /* Avatar / profile card kanan hero */
+    .hero-avatar-wrap {
+      opacity: 0; animation: fadeIn .8s ease .5s forwards;
+      flex-shrink: 0;
+    }
+    .avatar-card {
+      width: 240px; height: 280px;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      background: var(--bg-card);
+      backdrop-filter: blur(20px);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 12px;
+      position: relative; overflow: hidden;
+    }
+    .avatar-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--accent), transparent);
+    }
+    .avatar-circle {
+      width: 110px; height: 110px;
+      border-radius: 50%;
+      border: 2px solid var(--border-hi);
+      background: linear-gradient(135deg, #0c3660, #1d6fa4);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 3.2rem;
+      box-shadow: 0 0 30px rgba(14,165,233,.25);
+    }
+    .avatar-circle img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+    .avatar-nim {
+      font-family: var(--font-mono);
+      font-size: .7rem;
+      color: var(--accent);
+      letter-spacing: 2px;
+    }
+    .avatar-status {
+      display: flex; align-items: center; gap: 6px;
+      font-size: .72rem; color: var(--grey);
+    }
+    .status-dot {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 8px #22c55e;
+      animation: pulse-green 1.8s ease-in-out infinite;
+    }
+
+    /* ════════════════════════════════════════
+       SECTION WRAPPER
+    ════════════════════════════════════════ */
+    section {
+      padding: 96px 6vw;
+      position: relative; z-index: 1;
+    }
+    .section-header {
+      display: flex; align-items: center; gap: 16px;
+      margin-bottom: 56px;
+    }
+    .section-number {
+      font-family: var(--font-mono);
+      font-size: .72rem;
+      color: var(--accent);
+      letter-spacing: 2px;
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.6rem, 3vw, 2.4rem);
+      font-weight: 700;
+      color: var(--white);
+    }
+    .section-line {
+      flex: 1; height: 1px;
+      background: linear-gradient(90deg, var(--border-hi), transparent);
+    }
+    .section-inner {
+      max-width: 1100px; margin: 0 auto;
+    }
+
+    /* ════════════════════════════════════════
+       INFO PRIBADI (grid cards)
+    ════════════════════════════════════════ */
+    #info { background: linear-gradient(180deg, var(--bg-deep) 0%, var(--bg-dark) 100%); }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+    .info-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px 28px;
+      backdrop-filter: blur(16px);
+      transition: border-color .25s, transform .25s, box-shadow .25s;
+      position: relative; overflow: hidden;
+    }
+    .info-card::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(14,165,233,.05) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .info-card:hover {
+      border-color: var(--border-hi);
+      transform: translateY(-4px);
+      box-shadow: 0 8px 32px rgba(14,165,233,.12);
+    }
+    .info-label {
+      font-family: var(--font-mono);
+      font-size: .65rem;
+      color: var(--accent);
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .info-value {
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--white);
+      line-height: 1.5;
+    }
+    .info-value.mono { font-family: var(--font-mono); font-size: .9rem; color: var(--accent2); }
+    .info-icon {
+      font-size: 1.5rem; margin-bottom: 12px; display: block;
+    }
+
+    /* ════════════════════════════════════════
+       SKILLS / BAKAT
+    ════════════════════════════════════════ */
+    #skills { background: var(--bg-dark); }
+
+    .skills-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+    }
+    .skills-col-title {
+      font-family: var(--font-mono);
+      font-size: .72rem;
+      color: var(--accent2);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+    .skill-item {
+      margin-bottom: 20px;
+    }
+    .skill-top {
+      display: flex; justify-content: space-between;
+      margin-bottom: 8px;
+    }
+    .skill-name {
+      font-size: .9rem; font-weight: 500; color: var(--white);
+    }
+    .skill-pct {
+      font-family: var(--font-mono);
+      font-size: .78rem; color: var(--accent);
+    }
+    .skill-bar {
+      height: 4px;
+      background: rgba(56,189,248,.1);
+      border-radius: 4px; overflow: hidden;
+    }
+    .skill-fill {
+      height: 100%; border-radius: 4px;
+      background: linear-gradient(90deg, var(--blue-mid), var(--accent));
+      width: 0;
+      transition: width 1.2s cubic-bezier(.4,0,.2,1);
+      box-shadow: 0 0 8px var(--accent);
+    }
+
+    /* tech stack badges */
+    .tech-tags {
+      display: flex; flex-wrap: wrap; gap: 10px;
+    }
+    .tech-tag {
+      font-family: var(--font-mono);
+      font-size: .72rem;
+      color: var(--accent);
+      border: 1px solid var(--border);
+      background: rgba(14,165,233,.07);
+      padding: 6px 14px;
+      border-radius: 4px;
+      letter-spacing: .5px;
+      transition: border-color .2s, background .2s;
+    }
+    .tech-tag:hover {
+      border-color: var(--accent);
+      background: rgba(14,165,233,.15);
+    }
+
+    /* ════════════════════════════════════════
+       PENDIDIKAN (timeline)
+    ════════════════════════════════════════ */
+    #pendidikan { background: var(--bg-deep); }
+
+    .timeline {
+      position: relative;
+      padding-left: 32px;
+    }
+    .timeline::before {
+      content: '';
+      position: absolute; left: 0; top: 6px; bottom: 0;
+      width: 1px;
+      background: linear-gradient(to bottom, var(--accent), var(--blue-dim), transparent);
+    }
+    .tl-entry {
+      position: relative;
+      margin-bottom: 44px;
+    }
+    .tl-entry::before {
+      content: '';
+      position: absolute; left: -37px; top: 6px;
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      border: 2px solid var(--accent);
+      background: var(--bg-deep);
+      box-shadow: 0 0 12px var(--accent);
+    }
+    .tl-year {
+      font-family: var(--font-mono);
+      font-size: .7rem; color: var(--accent);
+      letter-spacing: 2px; margin-bottom: 6px;
+    }
+    .tl-place {
+      font-family: var(--font-display);
+      font-size: 1.15rem; font-weight: 700;
+      color: var(--white); margin-bottom: 4px;
+    }
+    .tl-jurusan {
+      font-size: .88rem; color: var(--grey);
+      margin-bottom: 6px;
+    }
+    .tl-detail {
+      font-size: .82rem; color: var(--grey-dim);
+      font-family: var(--font-mono);
+    }
+
+    /* ════════════════════════════════════════
+       PRESTASI
+    ════════════════════════════════════════ */
+    #prestasi { background: var(--bg-dark); }
+
+    .prestasi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+    .prestasi-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px;
+      position: relative; overflow: hidden;
+      transition: all .25s;
+    }
+    .prestasi-card:hover {
+      border-color: var(--border-hi);
+      transform: translateY(-4px);
+      box-shadow: 0 8px 32px rgba(14,165,233,.1);
+    }
+    .prestasi-card::after {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      opacity: 0; transition: opacity .25s;
+    }
+    .prestasi-card:hover::after { opacity: 1; }
+    .prestasi-medal {
+      font-size: 2rem; margin-bottom: 14px; display: block;
+    }
+    .prestasi-title {
+      font-family: var(--font-display);
+      font-size: 1rem; font-weight: 700;
+      color: var(--white); margin-bottom: 6px;
+    }
+    .prestasi-event {
+      font-size: .82rem; color: var(--grey);
+      margin-bottom: 8px;
+    }
+    .prestasi-year {
+      font-family: var(--font-mono);
+      font-size: .68rem; color: var(--accent);
+      letter-spacing: 1.5px;
+      border: 1px solid var(--border);
+      padding: 3px 10px; border-radius: 3px;
+      display: inline-block;
+    }
+
+    /* ════════════════════════════════════════
+       HOBI
+    ════════════════════════════════════════ */
+    #hobi { background: var(--bg-deep); }
+
+    .hobi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 16px;
+    }
+    .hobi-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px 20px;
+      text-align: center;
+      transition: all .25s;
+      cursor: default;
+    }
+    .hobi-card:hover {
+      border-color: var(--border-hi);
+      background: rgba(14,165,233,.07);
+      transform: scale(1.04);
+      box-shadow: 0 4px 24px rgba(14,165,233,.12);
+    }
+    .hobi-icon { font-size: 2.4rem; margin-bottom: 12px; display: block; }
+    .hobi-name {
+      font-size: .88rem; font-weight: 600; color: var(--white);
+      margin-bottom: 4px;
+    }
+    .hobi-desc { font-size: .75rem; color: var(--grey); }
+
+    /* ════════════════════════════════════════
+       KONTAK
+    ════════════════════════════════════════ */
+    #kontak {
+      background: var(--bg-dark);
+      text-align: center;
+    }
+    .kontak-box {
+      max-width: 680px; margin: 0 auto;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 56px 48px;
+      position: relative; overflow: hidden;
+    }
+    .kontak-box::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--accent), var(--accent2), transparent);
+    }
+    .kontak-headline {
+      font-family: var(--font-display);
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      font-weight: 700; color: var(--white);
+      margin-bottom: 12px;
+    }
+    .kontak-sub {
+      font-size: .9rem; color: var(--grey);
+      margin-bottom: 36px; line-height: 1.8;
+    }
+    .kontak-links {
+      display: flex; gap: 14px; flex-wrap: wrap;
+      justify-content: center;
+    }
+    .kontak-link {
+      font-family: var(--font-mono);
+      font-size: .8rem;
+      display: flex; align-items: center; gap: 8px;
+      color: var(--accent);
+      border: 1px solid var(--border);
+      padding: 12px 22px;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: all .2s;
+      background: rgba(14,165,233,.05);
+    }
+    .kontak-link:hover {
+      border-color: var(--accent);
+      background: rgba(14,165,233,.15);
+      transform: translateY(-2px);
+    }
+
+    /* ════════════════════════════════════════
+       FOOTER
+    ════════════════════════════════════════ */
+    footer {
+      background: var(--bg-deep);
+      border-top: 1px solid var(--border);
+      padding: 28px 6vw;
+      display: flex; align-items: center;
+      justify-content: space-between; flex-wrap: wrap; gap: 12px;
+      position: relative; z-index: 1;
+    }
+    footer p {
+      font-family: var(--font-mono);
+      font-size: .7rem; color: var(--grey-dim);
+      letter-spacing: 1px;
+    }
+    footer p span { color: var(--accent); }
+
+    /* ════════════════════════════════════════
+       SCROLL REVEAL
+    ════════════════════════════════════════ */
+    .reveal {
+      opacity: 0; transform: translateY(32px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-left {
+      opacity: 0; transform: translateX(-32px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+    .reveal-left.visible { opacity: 1; transform: translateX(0); }
+
+    /* ════════════════════════════════════════
+       KEYFRAMES
+    ════════════════════════════════════════ */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; } to { opacity: 1; }
+    }
+    @keyframes blink {
+      0%,100% { border-color: transparent; }
+      50%      { border-color: var(--accent2); }
+    }
+    @keyframes pulse-green {
+      0%,100% { box-shadow: 0 0 4px #22c55e; }
+      50%      { box-shadow: 0 0 14px #22c55e; }
+    }
+    @keyframes float {
+      0%,100% { transform: translateY(0); }
+      50%      { transform: translateY(-10px); }
+    }
+
+    /* ════════════════════════════════════════
+       RESPONSIVE
+    ════════════════════════════════════════ */
+    @media (max-width: 900px) {
+      .hero-inner { grid-template-columns: 1fr; }
+      .hero-avatar-wrap { display: none; }
+      .skills-layout { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      nav { padding: 16px 5vw; }
+      .hero-name { font-size: 2.4rem; }
+      .kontak-box { padding: 36px 24px; }
+      .section-title { font-size: 1.5rem; }
+    }
+
+    /* ════════════════════════════════════════
+       MUSIC PLAYER
+    ════════════════════════════════════════ */
+    #music-player {
+      position: fixed;
+      bottom: 24px; left: 24px;
+      z-index: 999;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: rgba(6, 14, 28, 0.88);
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--border);
+      border-radius: 60px;
+      padding: 10px 20px 10px 10px;
+      box-shadow: 0 4px 32px rgba(14, 165, 233, 0.2), 0 0 0 1px rgba(56,189,248,0.08);
+      transition: all .3s ease;
+      animation: slideInLeft .7s cubic-bezier(0.34,1.56,0.64,1) 1.5s both;
+    }
+    #music-player:hover {
+      border-color: var(--border-hi);
+      box-shadow: 0 8px 40px rgba(14, 165, 233, 0.3);
+    }
+
+    /* Tombol play/pause */
+    .mp-btn {
+      width: 42px; height: 42px;
+      border-radius: 50%;
+      border: none;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: var(--bg-deep);
+      font-size: 1rem;
+      cursor: none;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      transition: transform .2s, box-shadow .2s;
+      box-shadow: 0 0 16px rgba(56,189,248,.4);
+    }
+    .mp-btn:hover {
+      transform: scale(1.1);
+      box-shadow: 0 0 24px rgba(56,189,248,.6);
+    }
+    .mp-btn svg { width: 16px; height: 16px; fill: var(--bg-deep); }
+
+    /* Info lagu */
+    .mp-info {
+      display: flex; flex-direction: column;
+      overflow: hidden; min-width: 0;
+    }
+    .mp-title {
+      font-family: var(--font-mono);
+      font-size: .72rem; font-weight: 500;
+      color: var(--white);
+      white-space: nowrap;
+    }
+    .mp-artist {
+      font-size: .65rem;
+      color: var(--grey);
+      white-space: nowrap;
+    }
+
+    /* Equalizer bars animasi */
+    .mp-eq {
+      display: flex; align-items: center; gap: 2.5px;
+      margin-left: 4px;
+    }
+    .mp-eq span {
+      display: block;
+      width: 3px; border-radius: 2px;
+      background: var(--accent);
+      animation: eq var(--dur) ease-in-out infinite alternate;
+    }
+    .mp-eq span:nth-child(1) { height: 10px; --dur: .5s; }
+    .mp-eq span:nth-child(2) { height: 18px; --dur: .7s; animation-delay: .1s; }
+    .mp-eq span:nth-child(3) { height: 12px; --dur: .4s; animation-delay: .2s; }
+    .mp-eq span:nth-child(4) { height: 20px; --dur: .6s; animation-delay: .05s; }
+    .mp-eq span:nth-child(5) { height: 8px;  --dur: .8s; animation-delay: .15s; }
+    .mp-eq.paused span { animation-play-state: paused; height: 4px !important; }
+
+    /* Disc berputar */
+    .mp-disc {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      border: 2px solid var(--border-hi);
+      background: conic-gradient(var(--blue-mid) 0deg, var(--accent) 120deg, var(--accent2) 240deg, var(--blue-mid) 360deg);
+      display: flex; align-items: center; justify-content: center;
+      animation: spin 4s linear infinite;
+      flex-shrink: 0;
+      font-size: .9rem;
+    }
+    .mp-disc.paused { animation-play-state: paused; }
+    .mp-disc::after {
+      content: '';
+      width: 12px; height: 12px;
+      border-radius: 50%;
+      background: var(--bg-dark);
+      border: 1px solid var(--border);
+    }
+
+    /* Volume slider */
+    .mp-vol {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 60px; height: 3px;
+      border-radius: 3px;
+      background: var(--border);
+      outline: none; cursor: none;
+    }
+    .mp-vol::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 12px; height: 12px;
+      border-radius: 50%;
+      background: var(--accent);
+      cursor: none;
+      box-shadow: 0 0 6px var(--accent);
+    }
+
+    /* Overlay klik pertama (bypass autoplay policy) */
+    #autoplay-overlay {
+      position: fixed; inset: 0;
+      z-index: 9990;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      background: rgba(2, 8, 16, 0.94);
+      backdrop-filter: blur(12px);
+      animation: fadeIn .4s ease both;
+    }
+    #autoplay-overlay.gone {
+      animation: fadeOut .5s ease forwards;
+      pointer-events: none;
+    }
+    .overlay-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-hi);
+      border-radius: 20px;
+      padding: 48px 52px;
+      text-align: center;
+      max-width: 400px;
+      position: relative; overflow: hidden;
+    }
+    .overlay-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--accent), var(--accent2), transparent);
+    }
+    .overlay-note {
+      font-size: 3.5rem; margin-bottom: 18px; display: block;
+      animation: float 2s ease-in-out infinite;
+    }
+    .overlay-title {
+      font-family: var(--font-display);
+      font-size: 1.4rem; font-weight: 700;
+      color: var(--white); margin-bottom: 8px;
+    }
+    .overlay-song {
+      font-family: var(--font-mono);
+      font-size: .78rem; color: var(--accent);
+      margin-bottom: 6px; letter-spacing: 1px;
+    }
+    .overlay-sub {
+      font-size: .82rem; color: var(--grey);
+      margin-bottom: 30px; line-height: 1.7;
+    }
+    .overlay-btn {
+      font-family: var(--font-body);
+      font-size: .9rem; font-weight: 600;
+      padding: 14px 40px; border-radius: 50px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: var(--bg-deep);
+      border: none; cursor: pointer;
+      box-shadow: 0 4px 24px rgba(56,189,248,.4);
+      transition: transform .2s, box-shadow .2s;
+      letter-spacing: .5px;
+    }
+    .overlay-btn:hover {
+      transform: translateY(-2px) scale(1.04);
+      box-shadow: 0 8px 32px rgba(56,189,248,.6);
+    }
+    .overlay-skip {
+      margin-top: 14px;
+      font-size: .72rem; color: var(--grey-dim);
+      background: none; border: none;
+      cursor: pointer; text-decoration: underline;
+      letter-spacing: 1px;
+    }
+    .overlay-skip:hover { color: var(--grey); }
+
+    @keyframes eq {
+      from { transform: scaleY(.3); }
+      to   { transform: scaleY(1); }
+    }
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+    @keyframes slideInLeft {
+      from { opacity: 0; transform: translateX(-60px); }
+      to   { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes fadeOut {
+      from { opacity: 1; }
+      to   { opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Cursor -->
+<div class="cursor-dot" id="cursorDot"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- ══════════════════════════════════
+     AUTOPLAY OVERLAY
+══════════════════════════════════ -->
+<div id="autoplay-overlay">
+  <div class="overlay-card">
+    <span class="overlay-note">🎵</span>
+    <div class="overlay-title">Selamat Datang!</div>
+    <div class="overlay-song">♪ Confident — Justin Bieber ft. Chance The Rapper</div>
+    <div class="overlay-sub">
+      Liat porto sambil dengerin musik ngga siiieehh😂.<br>
+      langsung klik aja kalo mau masuk &amp; dan juga biar musiknya play otomatisss!
+    </div>
+    <button class="overlay-btn" onclick="startExperience()">▶ &nbsp;Masuk &amp; Play Musik</button>
+    <br>
+    <button class="overlay-skip" onclick="skipMusic()">Masuk tanpa musik</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     YOUTUBE AUDIO (hidden)
+══════════════════════════════════ -->
+<div id="yt-container" style="position:fixed;bottom:-9999px;left:-9999px;width:1px;height:1px;overflow:hidden;pointer-events:none;">
+  <div id="yt-player"></div>
+</div>
+
+<!-- ══════════════════════════════════
+     FLOATING MUSIC PLAYER
+══════════════════════════════════ -->
+<div id="music-player">
+  <div class="mp-disc" id="mpDisc"></div>
+  <button class="mp-btn" id="mpBtn" onclick="togglePlay()">
+    <svg id="iconPause" viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+    <svg id="iconPlay" viewBox="0 0 24 24" style="display:none;"><polygon points="5,3 19,12 5,21"/></svg>
+  </button>
+  <div class="mp-info">
+    <span class="mp-title">Confident</span>
+    <span class="mp-artist">Justin Bieber ft. Chance The Rapper</span>
+  </div>
+  <div class="mp-eq" id="mpEq">
+    <span></span><span></span><span></span><span></span><span></span>
+  </div>
+  <input type="range" class="mp-vol" id="mpVol" min="0" max="100" value="70" oninput="setVolume(this.value)">
+</div>
+
+<!-- ══════════════════════════════════
+     NAVBAR
+══════════════════════════════════ -->
+<nav>
+  <!-- ✏️ Arfel -->
+  <div class="nav-logo">&lt;<span>Fell Zynox</span>/&gt;</div>
+  <ul class="nav-links">
+    <li><a href="#hero">hero</a></li>
+    <li><a href="#info">Info</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#pendidikan">Pendidikan</a></li>
+    <li><a href="#prestasi">Prestasi</a></li>
+    <li><a href="#hobi">Hobi</a></li>
+    <li><a href="#kontak">Kontak</a></li>
+  </ul>
+  <div class="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- ══════════════════════════════════
+     HERO
+══════════════════════════════════ -->
+<section id="hero">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="hero-inner">
+    <div class="hero-left">
+      <div class="hero-tag">Mahasiswa Teknik Informatika · Portofolio</div>
+
+      <!-- ✏️ Arfel Ardiya Pratama -->
+      <h1 class="hero-name">
+        Arfel<br><span class="highlight">Ardiya Pratama</span>
+      </h1>
+
+      <!-- ✏️ deskripsi singkat-->
+      <div class="hero-role">
+        &gt; <span class="typing" id="typingText"></span>
+      </div>
+
+      <p class="hero-desc">
+        <!-- ✏️bio singkat -->
+        Mahasiswa Teknik Informatika yang sering gabut tapi gabutnya malah buat ngoding,
+        eksplor AI, dan desain UI. Sekalian belajar dan upgrade skill tiap gabut-_-
+      </p>
+
+      <div class="hero-btns">
+        <a href="#info" class="btn-primary">Lihat Profil</a>
+        <a href="#kontak" class="btn-outline">Hubungi Saya</a>
+      </div>
+    </div>
+
+    <div class="hero-avatar-wrap">
+      <div class="avatar-card" style="animation: float 4s ease-in-out infinite .5s;">
+        <!-- ✏️ Ganti emoji atau foto -->
+        <div class="avatar-circle">
+          <img src="me.jpeg" alt="Profile Picture">
+        </div>
+        <!-- ✏️ Ganti NIM -->
+        <div class="avatar-nim">NIM · TI1125070</div>
+        <!-- ✏️ Ganti universitas -->
+        <div style="font-size:.75rem; color:var(--grey); text-align:center; padding:0 12px;">
+          Universitas Ma'arif Nahdlatul Ulama<br>
+          <span style="font-size:.68rem; color:var(--grey-dim);">Teknik Informatika</span>
+        </div>
+        <div class="avatar-status">
+          <span class="status-dot"></span>
+          <span>Active Student</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+     INFO PRIBADI
+══════════════════════════════════ -->
+<section id="info">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <span class="section-number">01.</span>
+      <h2 class="section-title">Informasi Pribadi</h2>
+      <span class="section-line"></span>
+    </div>
+
+    <div class="info-grid">
+
+      <!-- ✏️value data -->
+
+      <div class="info-card reveal">
+        <span class="info-icon">👤</span>
+        <div class="info-label">Nama Lengkap</div>
+        <div class="info-value">Arfel Ardiya Pratama</div>
+      </div>
+
+      <div class="info-card reveal">
+        <span class="info-icon">🎂</span>
+        <div class="info-label">Tanggal Lahir</div>
+        <div class="info-value">25 juli 2007</div>
+      </div>
+
+      <div class="info-card reveal">
+        <span class="info-icon">🪪</span>
+        <div class="info-label">NIM</div>
+        <div class="info-value mono">TI1125070</div>
+      </div>
+
+      <div class="info-card reveal">
+        <span class="info-icon">🎓</span>
+        <div class="info-label">Jurusan / Prodi</div>
+        <div class="info-value">Teknik Informatika</div>
+      </div>
+
+      <div class="info-card reveal">
+        <span class="info-icon">🏛️</span>
+        <div class="info-label">Universitas</div>
+        <div class="info-value">Universitas Ma'arif Nahdlatul Ulama</div>
+      </div>
+
+      <div class="info-card reveal">
+        <span class="info-icon">📅</span>
+        <div class="info-label">Angkatan</div>
+        <div class="info-value mono">2025</div>
+      </div>
+
+      <div class="info-card reveal">
+        <span class="info-icon">📍</span>
+        <div class="info-label">Alamat Rumah</div>
+        <div class="info-value">Jl. Selo Asri, Gentan, Seboro, Sadang, Kebumen, Jawa Tengah</div>
+      </div>
+
+      <div class="info-card reveal">
+        <span class="info-icon">📱</span>
+        <div class="info-label">Nomor Telepon</div>
+        <div class="info-value mono">+62 831-4733-1731</div>
+      </div>
+
+      <div class="info-card reveal">
+        <span class="info-icon">📧</span>
+        <div class="info-label">Email</div>
+        <div class="info-value mono">Pratama96@gmail.com</div>
+      </div>
+
+      <div class="info-card reveal">
+        <span class="info-icon">🩸</span>
+        <div class="info-label">Golongan Darah</div>
+        <div class="info-value">O</div>
+      </div>
+
+      <div class="info-card reveal">
+        <span class="info-icon">🌐</span>
+        <div class="info-label">Agama</div>
+        <div class="info-value">Islam</div>
+      </div>
+
+      <div class="info-card reveal">
+        <span class="info-icon">📊</span>
+        <div class="info-label">IPK Saat Ini</div>
+        <div class="info-value mono">3.82 / 4.00</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+     SKILLS & BAKAT
+══════════════════════════════════ -->
+<section id="skills">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <span class="section-number">02.</span>
+      <h2 class="section-title">Skills &amp; Bakat</h2>
+      <span class="section-line"></span>
+    </div>
+
+    <div class="skills-layout">
+      <!-- Skill bars kiri -->
+      <div class="reveal-left">
+        <div class="skills-col-title">// Technical Skills</div>
+
+        <!-- ✏️ nama skill dan persentase -->
+        <div class="skill-item">
+          <div class="skill-top"><span class="skill-name">HTML & CSS</span><span class="skill-pct">60%</span></div>
+          <div class="skill-bar"><div class="skill-fill" data-pct="60"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-top"><span class="skill-name">JavaScript</span><span class="skill-pct">75%</span></div>
+          <div class="skill-bar"><div class="skill-fill" data-pct="75"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-top"><span class="skill-name">Python</span><span class="skill-pct">50%</span></div>
+          <div class="skill-bar"><div class="skill-fill" data-pct="50"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-top"><span class="skill-name">Roamer In ML</span><span class="skill-pct">80%</span></div>
+          <div class="skill-bar"><div class="skill-fill" data-pct="80"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-top"><span class="skill-name">Videografer</span><span class="skill-pct">65%</span></div>
+          <div class="skill-bar"><div class="skill-fill" data-pct="65"></div></div>
+        </div>
+      </div>
+
+      <!-- Tech tags kanan -->
+      <div class="reveal">
+        <div class="skills-col-title">// Tools & Technology</div>
+        <!-- ✏️keahlian -->
+        <div class="tech-tags" style="margin-bottom:32px;">
+          <span class="tech-tag">VS Code</span>
+          <span class="tech-tag">Git & GitHub</span>
+          <span class="tech-tag">Figma</span>
+          <span class="tech-tag">MySQL</span>
+          <span class="tech-tag">Laravel</span>
+          <span class="tech-tag">React</span>
+          <span class="tech-tag">Node.js</span>
+          <span class="tech-tag">Linux</span>
+          <span class="tech-tag">Docker</span>
+          <span class="tech-tag">Postman</span>
+          <span class="tech-tag">Arduino</span>
+          <span class="tech-tag">Canva</span>
+        </div>
+
+        <div class="skills-col-title">// Soft Skills</div>
+        <div class="tech-tags" style="border: 1px solid var(--border); padding: 16px; border-radius: 10px; background: var(--bg-card2);">
+          <!-- ✏️ soft skill -->
+          <span class="tech-tag" style="color:var(--accent2); border-color:rgba(129,140,248,.3);">Problem Solving</span>
+          <span class="tech-tag" style="color:var(--accent2); border-color:rgba(129,140,248,.3);">Teamwork</span>
+          <span class="tech-tag" style="color:var(--accent2); border-color:rgba(129,140,248,.3);">Komunikasi</span>
+          <span class="tech-tag" style="color:var(--accent2); border-color:rgba(129,140,248,.3);">Adaptif</span>
+          <span class="tech-tag" style="color:var(--accent2); border-color:rgba(129,140,248,.3);">Leadership</span>
+          <span class="tech-tag" style="color:var(--accent2); border-color:rgba(129,140,248,.3);">Critical Thinking</span>
+          <span class="tech-tag" style="color:var(--accent2); border-color:rgba(129,140,248,.3);">Roamer</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+     PENDIDIKAN
+══════════════════════════════════ -->
+<section id="pendidikan">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <span class="section-number">03.</span>
+      <h2 class="section-title">Riwayat Pendidikan</h2>
+      <span class="section-line"></span>
+    </div>
+
+    <div class="timeline">
+
+      <!-- ✏️  data pendidikan -->
+      <div class="tl-entry reveal">
+        <div class="tl-year">2025 — Sekarang</div>
+        <div class="tl-place">Universitas Ma'arif Nahdlatul Ulama</div>
+        <div class="tl-jurusan">S1 Teknik Informatika</div>
+        <div class="tl-detail">NIM: TI1125070 · IPK: 3.82</div>
+      </div>
+
+      <div class="tl-entry reveal">
+        <div class="tl-year">2022 — 2025</div>
+        <div class="tl-place">MA AN-NAWAWI 03 Kebumen</div>
+        <div class="tl-jurusan">IPS</div>
+        <div class="tl-detail">Nilai Rata-rata: 76.66</div>
+      </div>
+
+      <div class="tl-entry reveal">
+        <div class="tl-year">2019 — 2022</div>
+        <div class="tl-place">MTS AN-NAWAWI 03 Kebumen</div>
+        <div class="tl-jurusan">Sekolah Menengah Pertama</div>
+        <div class="tl-detail">Nilai Rata-rata: 85.50</div>
+      </div>
+
+      <div class="tl-entry reveal">
+        <div class="tl-year">2012 — 2018</div>
+        <div class="tl-place">SD Negeri 1 Seboro</div>
+        <div class="tl-jurusan">Sekolah Dasar</div>
+        <div class="tl-detail">Lulus Tahun 2018</div>
+      </div>
+
+      <div class="tl-entry reveal">
+        <div class="tl-year">2010 — 2012</div>
+        <div class="tl-place">PAUD Yudha Harapan</div>
+        <div class="tl-jurusan">TK & PAUD</div>
+        <div class="tl-detail"> Lulus Tahun 2012</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+     PRESTASI
+══════════════════════════════════ -->
+<section id="prestasi">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <span class="section-number">04.</span>
+      <h2 class="section-title">Prestasi</h2>
+      <span class="section-line"></span>
+    </div>
+
+    <div class="prestasi-grid">
+
+      <!-- ✏️ data prestasi -->
+      <div class="prestasi-card reveal">
+        <span class="prestasi-medal">🥇</span>
+        <div class="prestasi-title">Juara 3 Pobda Karate Putra</div>
+        <div class="prestasi-event">Tingkat Kabupaten/Kota</div>
+        <span class="prestasi-year">2023</span>
+      </div>
+
+      <div class="prestasi-card reveal">
+        <span class="prestasi-medal">🥈</span>
+        <div class="prestasi-title">Juara 1 Adzan </div>
+        <div class="prestasi-event">Kompetisi Antar Sekolah Se-Kecamatan</div>
+        <span class="prestasi-year">2018</span>
+      </div>
+
+      <div class="prestasi-card reveal">
+        <span class="prestasi-medal">🏆</span>
+        <div class="prestasi-title">Best Project — cinematography</div>
+        <div class="prestasi-event">ZynoxKyren Event</div>
+        <span class="prestasi-year">2024</span>
+      </div>
+
+      <div class="prestasi-card reveal">
+        <span class="prestasi-medal">📜</span>
+        <div class="prestasi-title">Sertifikat Personal Branding</div>
+        <div class="prestasi-event">Certificate of Completion KADEVACADEMY</div>
+        <span class="prestasi-year">2024</span>
+      </div>
+
+      <div class="prestasi-card reveal">
+        <span class="prestasi-medal">⭐</span>
+        <div class="prestasi-title">Siswa Berprestasi</div>
+        <div class="prestasi-event">SMA / SMK — Tingkat Sekolah</div>
+        <span class="prestasi-year">2023</span>
+      </div>
+
+      <div class="prestasi-card reveal">
+        <span class="prestasi-medal">🎖️</span>
+        <div class="prestasi-title">Best ROAMER</div>
+        <div class="prestasi-event">Harlah Desa / Kompetisi</div>
+        <span class="prestasi-year">2024</span>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+     HOBI
+══════════════════════════════════ -->
+<section id="hobi">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <span class="section-number">05.</span>
+      <h2 class="section-title">Hobi &amp; Minat</h2>
+      <span class="section-line"></span>
+    </div>
+
+    <div class="hobi-grid">
+
+      <!-- ✏️hobi -->
+      <div class="hobi-card reveal">
+        <span class="hobi-icon">💻</span>
+        <div class="hobi-name">Coding</div>
+        <div class="hobi-desc">Membuat project & eksplorasi teknologi baru</div>
+      </div>
+
+      <div class="hobi-card reveal">
+        <span class="hobi-icon">🎮</span>
+        <div class="hobi-name">Gaming</div>
+        <div class="hobi-desc">Menikmati game strategi & kompetitif</div>
+      </div>
+
+      <div class="hobi-card reveal">
+        <span class="hobi-icon">📚</span>
+        <div class="hobi-name">Membaca</div>
+        <div class="hobi-desc">Tech articles, buku, & dokumentasi</div>
+      </div>
+
+      <div class="hobi-card reveal">
+        <span class="hobi-icon">🎵</span>
+        <div class="hobi-name">Musik</div>
+        <div class="hobi-desc">Mendengarkan & apresiasi musik</div>
+      </div>
+
+      <div class="hobi-card reveal">
+        <span class="hobi-icon">📸</span>
+        <div class="hobi-name">Fotografi</div>
+        <div class="hobi-desc">Mengabadikan momen & landscape</div>
+      </div>
+
+      <div class="hobi-card reveal">
+        <span class="hobi-icon">⚽</span>
+        <div class="hobi-name">Olahraga</div>
+        <div class="hobi-desc">Menjaga kebugaran dan kesehatan</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+     KONTAK
+══════════════════════════════════ -->
+<section id="kontak">
+  <div class="section-inner">
+    <div class="section-header reveal" style="justify-content:center; text-align:center;">
+      <span class="section-number">06.</span>
+      <h2 class="section-title">Hubungi Saya</h2>
+    </div>
+
+    <div class="kontak-box reveal">
+      <div class="kontak-headline">Let's Connect! 🚀</div>
+      <!-- ✏️ teks -->
+      <div class="kontak-sub">
+        Ayo kita diskusi bareng, tinggal click aja sosmedku,<br>
+        Kalo mau ngobrolatau curhat ringan juga boleeh laaahhh!
+      </div>
+      <div class="kontak-links">
+        <!-- ✏️   kontak asli-->
+        <a href="mailto:Pratama96@gmail.com" class="kontak-link">📧 Email</a>
+        <a href="https://github.com/pratama2507" target="_blank" class="kontak-link">🐙 GitHub</a>
+        <a href="https://www.tiktok.com/@ackerman8914?_r=1&_t=ZS-964BTNJ2Lyi" target="_blank" class="kontak-link">📸 Tiktok</a>
+        <a href="https://www.instagram.com/erlion_vell?igsh=dWZ2NTZiYzFpdWhm" target="_blank" class="kontak-link">📸 Instagram</a>
+        <a href="https://wa.me/+6283147331731" target="_blank" class="kontak-link">💬 WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+     FOOTER
+══════════════════════════════════ -->
+<footer>
+  <!-- ✏️ nama -->
+  <p>&lt;<span>Arfel Pratama</span> /&gt; — First Portofolio Projects 2026</p>
+  <p>Built with <span>👌</span> · HTML · CSS · JavaScript</p>
+</footer>
+
+<!-- ══════════════════════════════════
+     SCRIPTS
+══════════════════════════════════ -->
+<script>
+  /* ── Custom Cursor ── */
+  const dot  = document.getElementById('cursorDot');
+  const ring = document.getElementById('cursorRing');
+  document.addEventListener('mousemove', e => {
+    dot.style.left  = ring.style.left  = e.clientX + 'px';
+    dot.style.top   = ring.style.top   = e.clientY + 'px';
+  });
+  document.querySelectorAll('a, button, .info-card, .prestasi-card, .hobi-card, .tech-tag').forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      ring.style.width = ring.style.height = '56px';
+      ring.style.opacity = '1';
+      ring.style.borderColor = 'var(--accent2)';
+    });
+    el.addEventListener('mouseleave', () => {
+      ring.style.width = ring.style.height = '36px';
+      ring.style.opacity = '.6';
+      ring.style.borderColor = 'var(--accent)';
+    });
+  });
+
+  /* ── Typing animation ── */
+  // ✏️  identitas
+  const roles = [
+    'Mahasiswa yang sering gabut😂',
+    'ngoding karna gabut',
+    'Calon CEO😎',
+    'Editing enjoyer + Videografer Magang😹',
+    'Future Developer (Aamiin😭)',
+  ];
+  let ri = 0, ci = 0, deleting = false;
+  const el = document.getElementById('typingText');
+  function type() {
+    const cur = roles[ri];
+    el.textContent = deleting ? cur.slice(0, ci--) : cur.slice(0, ci++);
+    if (!deleting && ci > cur.length) { deleting = true; setTimeout(type, 1400); return; }
+    if (deleting && ci < 0) { deleting = false; ri = (ri + 1) % roles.length; ci = 0; }
+    setTimeout(type, deleting ? 40 : 80);
+  }
+  type();
+
+  /* ── Scroll Reveal ── */
+  const revObs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: .1 });
+  document.querySelectorAll('.reveal, .reveal-left').forEach(el => revObs.observe(el));
+
+  /* ── Skill bars ── */
+  const barObs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.querySelectorAll('.skill-fill').forEach(bar => {
+          bar.style.width = bar.dataset.pct + '%';
+        });
+        barObs.unobserve(e.target);
+      }
+    });
+  }, { threshold: .3 });
+  document.querySelectorAll('.skills-layout').forEach(el => barObs.observe(el));
+
+  /* ── Active nav link on scroll ── */
+  const sections = document.querySelectorAll('section[id]');
+  window.addEventListener('scroll', () => {
+    let cur = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 120) cur = s.id;
+    });
+    document.querySelectorAll('.nav-links a').forEach(a => {
+      a.style.color = a.getAttribute('href') === '#' + cur ? 'var(--accent)' : '';
+    });
+  });
+
+  /* ── Mobile menu ── */
+  function toggleMenu() {
+    const nl = document.querySelector('.nav-links');
+    if (nl.style.display === 'flex') {
+      nl.style.display = '';
+    } else {
+      nl.style.cssText = `
+        display:flex; flex-direction:column; position:absolute;
+        top:64px; left:0; right:0;
+        background:rgba(6,14,28,.97); backdrop-filter:blur(16px);
+        padding:24px 6vw 32px; border-bottom:1px solid var(--border); gap:20px;
+      `;
+    }
+  }
+
+  /* ══════════════════════════════════
+     MUSIC PLAYER — YouTube IFrame API
+  ══════════════════════════════════ */
+  // YouTube Video ID — Justin Bieber - Confident ft. Chance The Rapper
+  const YT_VIDEO_ID = 'cLHUBvXo1KM';
+
+  let ytPlayer = null;
+  let isPlaying = false;
+  let ytReady   = false;
+
+  // Load YouTube IFrame API
+  const ytScript = document.createElement('script');
+  ytScript.src = 'https://www.youtube.com/iframe_api';
+  document.head.appendChild(ytScript);
+
+  // Callback dari YouTube API
+  window.onYouTubeIframeAPIReady = function () {
+    ytPlayer = new YT.Player('yt-player', {
+      height: '1', width: '1',
+      videoId: YT_VIDEO_ID,
+      playerVars: {
+        autoplay: 0,
+        controls: 0,
+        loop: 1,
+        playlist: YT_VIDEO_ID,
+        rel: 0,
+        modestbranding: 1,
+      },
+      events: {
+        onReady: (e) => {
+          ytReady = true;
+          e.target.setVolume(70);
+        },
+        onStateChange: (e) => {
+          // YT.PlayerState.PLAYING = 1
+          if (e.data === 1) {
+            setUIPlaying(true);
+          } else if (e.data === 2 || e.data === 0) {
+            setUIPlaying(false);
+          }
+        }
+      }
+    });
+  };
+
+  function setUIPlaying(playing) {
+    isPlaying = playing;
+    document.getElementById('iconPause').style.display = playing ? '' : 'none';
+    document.getElementById('iconPlay').style.display  = playing ? 'none' : '';
+    const eq   = document.getElementById('mpEq');
+    const disc = document.getElementById('mpDisc');
+    if (playing) {
+      eq.classList.remove('paused');
+      disc.classList.remove('paused');
+    } else {
+      eq.classList.add('paused');
+      disc.classList.add('paused');
+    }
+  }
+
+  function togglePlay() {
+    if (!ytReady || !ytPlayer) return;
+    if (isPlaying) {
+      ytPlayer.pauseVideo();
+    } else {
+      ytPlayer.playVideo();
+    }
+  }
+
+  function setVolume(val) {
+    if (ytPlayer && ytReady) ytPlayer.setVolume(Number(val));
+  }
+
+  /* ── Overlay handlers ── */
+  function startExperience() {
+    closeOverlay();
+    // Tunggu player siap lalu play
+    const tryPlay = () => {
+      if (ytReady && ytPlayer) {
+        ytPlayer.playVideo();
+      } else {
+        setTimeout(tryPlay, 300);
+      }
+    };
+    tryPlay();
+  }
+
+  function skipMusic() {
+    closeOverlay();
+    setUIPlaying(false);
+  }
+
+  function closeOverlay() {
+    const ov = document.getElementById('autoplay-overlay');
+    ov.classList.add('gone');
+    setTimeout(() => ov.remove(), 600);
+  }
+</script>
+
+</body>
+</html>
